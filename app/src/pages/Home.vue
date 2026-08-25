@@ -1,296 +1,109 @@
 <template>
-  <div class="home">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-bg">
-        <img src="../assets/images/hero-bg.jpg" alt="Pemandangan Alam Jabodetabek" />
-        <div class="hero-overlay"></div>
-      </div>
-      <div class="hero-content">
-        <span class="hero-badge">Jelajahi Keindahan</span>
-        <h1 class="hero-title">Eksplorasi Wisata Alam Jabodetabek</h1>
-        <p class="hero-desc">
-          Temukan destinasi wisata alam tersembunyi yang memukau di kawasan Jabodetabek. 
-          Dari pegunungan hijau hingga pantai eksotis, semuanya menanti petualangan Anda.
-        </p>
-        <div class="hero-cta">
-          <router-link to="/explore" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            Mulai Eksplorasi
-          </router-link>
-          <router-link to="/gallery" class="btn-secondary" style="color: white; border-color: rgba(255,255,255,0.5);">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <polyline points="21 15 16 10 5 21"/>
-            </svg>
-            Lihat Galeri
-          </router-link>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item" v-for="(stat, index) in stats" :key="index">
-            <span class="stat-number">{{ stat.number }}</span>
-            <span class="stat-label">{{ stat.label }}</span>
+  <div class="dashboard-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div class="brand-copy">
+            <h2>Soul Parking</h2>
+            <small>Management System</small>
           </div>
         </div>
-      </div>
-      <div class="hero-scroll">
-        <span>Gulir ke bawah</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
 
-    <!-- Featured Destinations -->
-    <section class="featured section-padding">
-      <div class="container">
-        <div class="section-title">
-          <span class="section-badge">Destinasi Unggulan</span>
-          <h2>Tempat Wisata Paling Populer</h2>
-          <p>Jelajahi destinasi alam terbaik di kawasan Jabodetabek yang wajib Anda kunjungi</p>
-        </div>
-        <div class="destinations-grid">
-          <div 
-            v-for="(dest, index) in featuredDestinations" 
-            :key="dest.id" 
-            class="destination-card"
-            :class="{ 'featured-card': index === 0 }"
-            @mouseenter="activeCard = dest.id"
-            @mouseleave="activeCard = null"
-          >
-            <div class="card-image">
-              <img :src="dest.image" :alt="dest.name" />
-              <div class="card-overlay">
-                <span class="card-badge">{{ dest.category }}</span>
-              </div>
-              <div class="card-hover" :class="{ 'active': activeCard === dest.id }">
-                <p>{{ dest.shortDesc }}</p>
-                <router-link to="/explore" class="card-link">
-                  Lihat Detail
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"/>
-                    <polyline points="12 5 19 12 12 19"/>
-                  </svg>
-                </router-link>
-              </div>
-            </div>
-            <div class="card-content">
-              <div class="card-meta">
-                <span class="card-location">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
-                  </svg>
-                  {{ dest.location }}
-                </span>
-                <span class="card-rating">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                  </svg>
-                  {{ dest.rating }}
-                </span>
-              </div>
-              <h3>{{ dest.name }}</h3>
-              <p class="card-price">{{ dest.price }}</p>
+        <nav class="menu" aria-label="Sidebar navigation">
+          <div class="menu-section">
+            <div
+              v-for="item in menuItems"
+              :key="item.label"
+              class="menu-item"
+              :class="{ active: item.active }"
+            >
+              <span class="menu-icon" v-html="item.icon"></span>
+              <span>{{ item.label }}</span>
             </div>
           </div>
-        </div>
-        <div class="section-cta">
-          <router-link to="/explore" class="btn-primary">
-            Lihat Semua Destinasi
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </router-link>
-        </div>
-      </div>
-    </section>
+        </nav>
+      </aside>
 
-    <!-- Why Choose Us -->
-    <section class="why-us section-padding">
-      <div class="container">
-        <div class="why-grid">
-          <div class="why-content">
-            <span class="section-badge">Mengapa Kami</span>
-            <h2>Pengalaman Wisata Alam Terbaik</h2>
-            <p>Kami menghadirkan informasi lengkap dan terpercaya tentang destinasi wisata alam di Jabodetabek untuk memastikan pengalaman berwisata Anda tak terlupakan.</p>
-            <div class="features-list">
-              <div class="feature-item" v-for="(feature, index) in features" :key="index">
-                <div class="feature-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" v-html="feature.icon"></svg>
-                </div>
-                <div class="feature-text">
-                  <h4>{{ feature.title }}</h4>
-                  <p>{{ feature.desc }}</p>
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="toggle-btn" aria-label="Sembunyikan menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 7l-5 5 5 5" />
+              </svg>
+            </button>
+            <span class="topbar-label">Sembunyikan Menu</span>
+          </div>
+
+          <div class="topbar-right">
+            <button class="locale-btn">Dki Jakarta</button>
+            <div class="profile-box">
+              <div class="avatar">H</div>
+              <div class="profile-meta">
+                <strong>Husein Damar</strong>
+                <small>Supervisor</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="content-panel">
+          <h1>Dashboard</h1>
+
+          <div class="stats-grid">
+            <article v-for="card in statCards" :key="card.label" class="stat-card" :class="card.tone">
+              <div class="stat-header">
+                <span>{{ card.label }}</span>
+                <div class="stat-icon-wrap">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 7h10v10H7z" v-if="card.icon === 'square'" />
+                    <path d="M5 15c2-5 5-7 10-9" v-else-if="card.icon === 'curve'" />
+                    <path d="M7 12h10" v-else-if="card.icon === 'line'" />
+                    <path d="M9 6h6v12H9z" v-else />
+                  </svg>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="why-image">
-            <img src="../assets/images/gunung-gede.jpg" alt="Jalur pendakian Gunung" />
-            <div class="why-image-accent"></div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Categories -->
-    <section class="categories section-padding">
-      <div class="container">
-        <div class="section-title">
-          <span class="section-badge">Kategori</span>
-          <h2>Jelajahi Berdasarkan Kategori</h2>
-          <p>Pilih jenis wisata alam yang sesuai dengan minat Anda</p>
-        </div>
-        <div class="categories-grid">
-          <router-link 
-            to="/explore" 
-            class="category-card" 
-            v-for="(cat, index) in categories" 
-            :key="index"
-            :style="{ backgroundImage: `url(${cat.image})` }"
-          >
-            <div class="category-overlay"></div>
-            <div class="category-content">
-              <span class="category-count">{{ cat.count }} destinasi</span>
-              <h3>{{ cat.name }}</h3>
-            </div>
-          </router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-box">
-          <div class="cta-content">
-            <h2>Siap Memulai Petualangan Anda?</h2>
-            <p>Jangan lewatkan kesempatan untuk menjelajahi keindahan alam Jabodetabek. Hubungi kami untuk informasi lebih lanjut dan rekomendasi perjalanan.</p>
-            <div class="cta-buttons">
-              <router-link to="/contact" class="btn-primary">
-                Hubungi Kami
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </router-link>
-              <router-link to="/explore" class="btn-secondary">
-                Jelajahi Destinasi
-              </router-link>
-            </div>
+              <div class="stat-body">
+                <div class="stat-value">{{ card.value }}</div>
+                <div class="stat-trend">
+                  <span class="trend-arrow" v-if="card.direction === 'up'">↗</span>
+                  <span class="trend-arrow" v-else>↘</span>
+                  {{ card.change }}
+                </div>
+              </div>
+            </article>
           </div>
-          <div class="cta-image">
-            <img src="../assets/images/danau.jpg" alt="Danau indah" />
-          </div>
-        </div>
-      </div>
-    </section>
+        </section>
+      </main>
+    </div>
   </div>
 </template>
 
 <script>
-import kebunRayaImg from '../assets/images/kebun-raya-bogor.jpg'
-import curugCilemberImg from '../assets/images/curug-cilember.jpg'
-import pulauMacanImg from '../assets/images/pulau-macan.jpg'
-import gunungPancarImg from '../assets/images/gunung-pancar.jpg'
-import tamanSafariImg from '../assets/images/taman-safari.jpg'
-import gunungGedeImg from '../assets/images/gunung-gede.jpg'
-import curugImg from '../assets/images/curug-cilember.jpg'
-import pinusImg from '../assets/images/gunung-pancar.jpg'
-
 export default {
   name: 'Home',
   data() {
     return {
-      activeCard: null,
-      stats: [
-        { number: '50+', label: 'Destinasi' },
-        { number: '10K+', label: 'Pengunjung' },
-        { number: '4.9', label: 'Rating' }
+      menuItems: [
+        { label: 'Dashboard', active: true, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5V4h8.5v8.5H3zm9.5 0V4H21v8.5h-8.5zM3 20v-8.5h8.5V20H3zm9.5 0V11.5H21V20h-8.5z"/></svg>' },
+        { label: 'Pelaporan', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3 3v13H7zm2 0v5h6V4M9 12h6M9 16h6"/></svg>' },
+        { label: 'Laporan Trafik', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M7 15V8m5 7V5m5 10v-4"/></svg>' },
+        { label: 'Laporan Pendapatan', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V7l8-4 8 4v11M4 13h16M8 18v-5h8v5"/></svg>' },
+        { label: 'Pengajuan', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10M7 12h10M7 6h10M5 4h.01M5 10h.01M5 16h.01"/></svg>' },
+        { label: 'Laporan Member', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M8 9a4 4 0 0 0 0-8 4 4 0 0 0 0 8zm11 10v-2a4 4 0 0 0-3-3.87M19 1a4 4 0 0 1 0 8"/></svg>' },
+        { label: 'Laporan Gaji', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16M4 4h16v16H4z"/></svg>' },
+        { label: 'Laporan Aplikasi', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>' },
+        { label: 'Pengaturan Lokasi', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>' },
+        { label: 'Sistem Admin', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-8l-2-3H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>' },
+        { label: 'Keluar', active: false, icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M13 3h7v18h-7"/></svg>' }
       ],
-      featuredDestinations: [
-        {
-          id: 1,
-          name: 'Kebun Raya Bogor',
-          location: 'Bogor, Jawa Barat',
-          category: 'Taman Botani',
-          image: kebunRayaImg,
-          rating: '4.8',
-          price: 'Rp 25.000',
-          shortDesc: 'Kebun raya tertua di Asia Tenggara dengan koleksi ribuan jenis tumbuhan dari seluruh dunia.'
-        },
-        {
-          id: 2,
-          name: 'Curug Cilember',
-          location: 'Cisarua, Bogor',
-          category: 'Air Terjun',
-          image: curugCilemberImg,
-          rating: '4.7',
-          price: 'Rp 15.000',
-          shortDesc: 'Tujuh air terjun bertingkat yang dikelilingi oleh hutan pinus yang asri dan sejuk.'
-        },
-        {
-          id: 3,
-          name: 'Pulau Macan',
-          location: 'Kepulauan Seribu',
-          category: 'Pulau',
-          image: pulauMacanImg,
-          rating: '4.9',
-          price: 'Rp 500.000',
-          shortDesc: 'Pulau eksotis dengan pantai berpasir putih dan air laut yang jernih berwarna biru kehijauan.'
-        },
-        {
-          id: 4,
-          name: 'Gunung Pancar',
-          location: 'Bogor, Jawa Barat',
-          category: 'Hutan Pinus',
-          image: gunungPancarImg,
-          rating: '4.6',
-          price: 'Rp 20.000',
-          shortDesc: 'Hutan pinus yang rindang dengan udara sejuk, cocok untuk camping dan outbound.'
-        },
-        {
-          id: 5,
-          name: 'Taman Safari',
-          location: 'Cisarua, Bogor',
-          category: 'Safari',
-          image: tamanSafariImg,
-          rating: '4.8',
-          price: 'Rp 200.000',
-          shortDesc: 'Taman margasatwa modern dengan berbagai satwa eksotis dari berbagai belahan dunia.'
-        }
-      ],
-      features: [
-        {
-          icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-          title: 'Informasi Terpercaya',
-          desc: 'Semua informasi destinasi telah diverifikasi dan diperbarui secara berkala.'
-        },
-        {
-          icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-          title: 'Jadwal & Harga Real-time',
-          desc: 'Dapatkan informasi terkini mengenai jadwal operasional dan harga tiket masuk.'
-        },
-        {
-          icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-          title: 'Review Pengunjung',
-          desc: 'Baca ulasan dan pengalaman nyata dari para pengunjung.'
-        },
-        {
-          icon: '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
-          title: 'Pemesanan Mudah',
-          desc: 'Informasi lengkap cara pemesanan tiket dan paket wisata.'
-        }
-      ],
-      categories: [
-        { name: 'Air Terjun', count: 12, image: curugImg },
-        { name: 'Hutan & Pinus', count: 8, image: pinusImg },
-        { name: 'Pulau & Pantai', count: 15, image: pulauMacanImg },
-        { name: 'Gunung & Dataran Tinggi', count: 10, image: gunungGedeImg }
+      statCards: [
+        { label: 'Kedatangan', value: '2.500', change: '30% dari minggu lalu', direction: 'up', tone: 'mint', icon: 'curve' },
+        { label: 'Pop Lama', value: '2.000', change: '20% dari minggu lalu', direction: 'down', tone: 'pink', icon: 'curve' },
+        { label: 'Pop Baru', value: '500', change: '15% dari minggu lalu', direction: 'up', tone: 'blue', icon: 'square' },
+        { label: 'Keluar', value: '1.500', change: '30% dari minggu lalu', direction: 'down', tone: 'coral', icon: 'line' }
       ]
     }
   }
@@ -298,582 +111,404 @@ export default {
 </script>
 
 <style scoped>
-/* Hero Section */
-.hero {
-  position: relative;
-  height: 100vh;
-  min-height: 700px;
+.dashboard-page {
+  min-height: 100vh;
+  background: #0d141d;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 26px 14px;
+}
+
+.dashboard-shell {
+  width: min(1260px, 100%);
+  min-height: 760px;
+  background: #eef2f4;
+  border-radius: 18px;
   overflow: hidden;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.22);
 }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.sidebar {
+  background: #1b232b;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 18px 12px 18px 16px;
 }
 
-.hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(30, 61, 42, 0.6) 0%, rgba(30, 61, 42, 0.4) 50%, rgba(30, 61, 42, 0.7) 100%);
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #f4d7a9, #d9a363);
+  color: #1d2730;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.1rem;
 }
 
-.hero-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  max-width: 800px;
-  padding: 0 24px;
-  color: var(--color-white);
-}
-
-.hero-badge {
-  display: inline-block;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(10px);
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.hero-title {
-  font-size: 3.5rem;
+.brand-copy h2 {
+  font-size: 0.96rem;
   font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.1;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+  color: #f5f5f3;
 }
 
-.hero-desc {
-  font-size: 1.15rem;
-  line-height: 1.7;
-  margin-bottom: 36px;
-  opacity: 0.9;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+.brand-copy small {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.75;
+  font-size: 0.68rem;
 }
 
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 60px;
+.menu {
+  margin-top: 18px;
 }
 
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-}
-
-.stat-item {
+.menu-section {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 6px;
 }
 
-.stat-number {
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  font-weight: 700;
-}
-
-.stat-label {
-  font-size: 13px;
-  opacity: 0.8;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.hero-scroll {
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
+.menu-item {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.76rem;
+  transition: 0.2s ease;
+}
+
+.menu-item.active {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+}
+
+.menu-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.main-panel {
+  background: #eef2f4;
+  padding: 16px 18px 20px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: 10px;
+  padding: 12px 12px 10px;
+}
+
+.topbar-left,
+.topbar-right {
+  display: flex;
   align-items: center;
   gap: 12px;
-  color: var(--color-white);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  opacity: 0.7;
 }
 
-.scroll-line {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), transparent);
-  animation: scrollPulse 2s infinite;
-}
-
-@keyframes scrollPulse {
-  0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
-  50% { opacity: 1; transform: scaleY(1); }
-}
-
-/* Featured Section */
-.featured {
-  background: var(--color-cream);
-}
-
-.section-badge {
-  display: inline-block;
-  padding: 6px 16px;
-  background: rgba(45, 90, 61, 0.1);
-  color: var(--color-primary);
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
-}
-
-.destinations-grid {
+.toggle-btn {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 40px;
+  place-items: center;
+  cursor: pointer;
 }
 
-.destination-card {
-  background: var(--color-white);
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: var(--shadow-soft);
-  transition: var(--transition);
+.toggle-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: #101828;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.destination-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-medium);
+.topbar-label {
+  font-size: 0.8rem;
+  color: #475467;
 }
 
-.destination-card.featured-card {
-  grid-column: span 2;
-  grid-row: span 2;
+.locale-btn {
+  border: 1px solid rgba(17, 24, 39, 0.1);
+  background: rgba(255, 255, 255, 0.5);
+  color: #344054;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  cursor: pointer;
 }
 
-.card-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 4/3;
-}
-
-.destination-card.featured-card .card-image {
-  aspect-ratio: 16/10;
-}
-
-.card-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.destination-card:hover .card-image img {
-  transform: scale(1.08);
-}
-
-.card-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 16px;
+.profile-box {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(17, 24, 39, 0.07);
+  border-radius: 12px;
+  padding: 6px 10px;
 }
 
-.card-badge {
-  padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-radius: 50px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--color-primary);
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f7d9b0, #d4a25d);
+  color: #1f2937;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.75rem;
 }
 
-.card-hover {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(30, 61, 42, 0.9) 0%, rgba(30, 61, 42, 0.4) 100%);
+.profile-meta {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 24px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  line-height: 1.15;
 }
 
-.card-hover.active {
-  opacity: 1;
+.profile-meta strong {
+  font-size: 0.8rem;
+  color: #17212c;
 }
 
-.card-hover p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 12px;
+.profile-meta small {
+  font-size: 0.62rem;
+  color: #6b7280;
 }
 
-.card-link {
+.content-panel {
+  padding-top: 20px;
+}
+
+.content-panel h1 {
+  font-size: clamp(1.8rem, 2vw, 2.4rem);
+  font-weight: 700;
+  color: #111827;
+  margin: 8px 0 18px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.stat-card {
+  border-radius: 18px;
+  padding: 16px 18px 14px;
+  min-height: 140px;
+  background: #f8f9fb;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.03);
+}
+
+.stat-card.mint {
+  background: linear-gradient(180deg, #f5fefb 0%, #f0f8f6 100%);
+}
+
+.stat-card.pink {
+  background: linear-gradient(180deg, #fff6fb 0%, #fdf0f5 100%);
+}
+
+.stat-card.blue {
+  background: linear-gradient(180deg, #f0f9ff 0%, #eef8ff 100%);
+}
+
+.stat-card.coral {
+  background: linear-gradient(180deg, #fff4f2 0%, #feefec 100%);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(22, 163, 74, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.mint .stat-icon-wrap {
+  border-color: rgba(22, 163, 74, 0.2);
+}
+
+.pink .stat-icon-wrap {
+  border-color: rgba(236, 72, 153, 0.2);
+}
+
+.blue .stat-icon-wrap {
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.coral .stat-icon-wrap {
+  border-color: rgba(251, 146, 60, 0.2);
+}
+
+.stat-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stat-card.mint .stat-icon-wrap {
+  color: #1ea97d;
+}
+
+.stat-card.pink .stat-icon-wrap {
+  color: #d946ef;
+}
+
+.stat-card.blue .stat-icon-wrap {
+  color: #3b82f6;
+}
+
+.stat-card.coral .stat-icon-wrap {
+  color: #f97316;
+}
+
+.stat-body {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.stat-value {
+  font-size: clamp(1.9rem, 2vw, 2.5rem);
+  font-weight: 800;
+  color: #1f2937;
+  letter-spacing: -0.05em;
+}
+
+.stat-trend {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-white);
-  font-weight: 500;
-  font-size: 14px;
-  transition: gap 0.3s ease;
+  font-size: 0.7rem;
+  color: #4b5563;
+  margin-bottom: 8px;
+  white-space: nowrap;
 }
 
-.card-link:hover {
-  gap: 10px;
-}
-
-.card-content {
-  padding: 20px;
-}
-
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.card-location {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.card-rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #E8A838;
-}
-
-.card-content h3 {
-  font-size: 1.15rem;
-  color: var(--color-primary-dark);
-  margin-bottom: 6px;
-}
-
-.card-price {
-  font-size: 14px;
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.section-cta {
-  text-align: center;
-}
-
-/* Why Us Section */
-.why-us {
-  background: var(--color-white);
-}
-
-.why-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: center;
-}
-
-.why-content h2 {
-  font-size: 2.2rem;
-  color: var(--color-primary-dark);
-  margin-bottom: 16px;
-}
-
-.why-content > p {
-  color: var(--text-muted);
-  margin-bottom: 36px;
-  line-height: 1.7;
-}
-
-.features-list {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.feature-item {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.feature-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: rgba(45, 90, 61, 0.1);
-  display: flex;
+.trend-arrow {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
-  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
 }
 
-.feature-text h4 {
-  font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-  margin-bottom: 4px;
+.mint .trend-arrow {
+  background: rgba(16, 185, 129, 0.1);
+  color: #0f9d78;
 }
 
-.feature-text p {
-  font-size: 14px;
-  color: var(--text-muted);
-  line-height: 1.5;
+.pink .trend-arrow {
+  background: rgba(244, 114, 182, 0.1);
+  color: #db2777;
 }
 
-.why-image {
-  position: relative;
+.blue .trend-arrow {
+  background: rgba(96, 165, 250, 0.1);
+  color: #2563eb;
 }
 
-.why-image img {
-  border-radius: 24px;
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
+.coral .trend-arrow {
+  background: rgba(251, 146, 60, 0.1);
+  color: #ea580c;
 }
 
-.why-image-accent {
-  position: absolute;
-  bottom: -20px;
-  right: -20px;
-  width: 200px;
-  height: 200px;
-  border-radius: 24px;
-  background: var(--color-primary);
-  opacity: 0.1;
-  z-index: -1;
-}
-
-/* Categories */
-.categories {
-  background: var(--color-cream);
-}
-
-.categories-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.category-card {
-  position: relative;
-  height: 300px;
-  border-radius: 20px;
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  display: flex;
-  align-items: flex-end;
-  transition: var(--transition);
-}
-
-.category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-medium);
-}
-
-.category-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(30, 61, 42, 0.8) 0%, rgba(30, 61, 42, 0.2) 60%, transparent 100%);
-}
-
-.category-content {
-  position: relative;
-  z-index: 2;
-  padding: 24px;
-  color: var(--color-white);
-}
-
-.category-count {
-  font-size: 12px;
-  opacity: 0.8;
-  letter-spacing: 1px;
-}
-
-.category-content h3 {
-  font-size: 1.3rem;
-  margin-top: 4px;
-}
-
-/* CTA Section */
-.cta-section {
-  background: var(--color-white);
-  padding: 80px 0;
-}
-
-.cta-box {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  background: var(--color-primary-dark);
-  border-radius: 28px;
-  overflow: hidden;
-  align-items: center;
-}
-
-.cta-content {
-  padding: 60px;
-  color: var(--color-white);
-}
-
-.cta-content h2 {
-  font-size: 2.2rem;
-  margin-bottom: 16px;
-}
-
-.cta-content p {
-  opacity: 0.85;
-  line-height: 1.7;
-  margin-bottom: 32px;
-}
-
-.cta-buttons {
-  display: flex;
-  gap: 16px;
-}
-
-.cta-image img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-}
-
-/* Responsive */
-@media (max-width: 992px) {
-  .destinations-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .destination-card.featured-card {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-  
-  .destination-card.featured-card .card-image {
-    aspect-ratio: 16/9;
-  }
-  
-  .why-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  
-  .why-image {
-    order: -1;
-  }
-  
-  .why-image img {
-    height: 350px;
-  }
-  
-  .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .cta-box {
+@media (max-width: 980px) {
+  .dashboard-shell {
     grid-template-columns: 1fr;
   }
-  
-  .cta-image {
-    display: none;
+
+  .sidebar {
+    padding-bottom: 10px;
   }
-  
-  .cta-content {
-    padding: 40px;
-    text-align: center;
-  }
-  
-  .cta-buttons {
-    justify-content: center;
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 2.2rem;
+@media (max-width: 640px) {
+  .dashboard-page {
+    padding: 18px 12px;
   }
-  
-  .hero-desc {
-    font-size: 1rem;
-  }
-  
-  .hero-cta {
+
+  .topbar {
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
+    gap: 12px;
   }
-  
-  .hero-stats {
-    gap: 30px;
+
+  .topbar-right {
+    width: 100%;
+    justify-content: space-between;
   }
-  
-  .stat-number {
-    font-size: 1.6rem;
-  }
-  
-  .destinations-grid {
+
+  .stats-grid {
     grid-template-columns: 1fr;
-  }
-  
-  .destination-card.featured-card {
-    grid-column: span 1;
-  }
-  
-  .categories-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .category-card {
-    height: 220px;
-  }
-  
-  .cta-buttons {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  
-  .cta-content {
-    padding: 32px 24px;
-  }
-  
-  .cta-content h2 {
-    font-size: 1.6rem;
   }
 }
 </style>

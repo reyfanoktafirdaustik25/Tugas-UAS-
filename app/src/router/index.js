@@ -39,7 +39,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHistory('/Tugas-UAS-/'),
   routes,
   scrollBehavior() {
     return { top: 0 }

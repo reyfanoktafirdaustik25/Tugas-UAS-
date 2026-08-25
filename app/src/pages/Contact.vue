@@ -151,21 +151,19 @@
                 <span class="error-message" v-if="errors.message">{{ errors.message }}</span>
               </div>
               
-              <button type="submit" class="btn-submit" :disabled="isSubmitting">
-                <span v-if="!isSubmitting">
+              <EditableButton
+                :modelValue="isSubmitting ? 'Mengirim...' : 'Kirim Pesan'"
+                :buttonClass="'btn-submit'"
+                :disabled="isSubmitting"
+                @click="submitForm"
+              >
+                <template #icon>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"/>
                     <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                   </svg>
-                  Kirim Pesan
-                </span>
-                <span v-else class="loading">
-                  <svg class="spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10" stroke-dasharray="60" stroke-dashoffset="20"/>
-                  </svg>
-                  Mengirim...
-                </span>
-              </button>
+                </template>
+              </EditableButton>
             </form>
           </div>
         </div>
@@ -184,7 +182,7 @@
           </div>
           <h3>Pesan Terkirim!</h3>
           <p>Terima kasih telah menghubungi kami. Kami akan segera merespons pesan Anda.</p>
-          <button class="btn-primary" @click="showSuccess = false">Tutup</button>
+          <EditableButton :modelValue="closeLabel" :buttonClass="'btn-primary'" @update:modelValue="val => closeLabel = val" @click="() => showSuccess = false" :editable="true" />
         </div>
       </div>
     </transition>
@@ -193,9 +191,11 @@
 
 <script>
 import { reactive, ref } from 'vue'
+import EditableButton from '../components/EditableButton.vue'
 
 export default {
   name: 'Contact',
+  components: { EditableButton },
   setup() {
     const form = reactive({
       name: '',
@@ -215,6 +215,7 @@ export default {
     
     const isSubmitting = ref(false)
     const showSuccess = ref(false)
+    const closeLabel = ref('Tutup')
     
     const validateField = (field) => {
       errors[field] = ''
@@ -292,6 +293,7 @@ export default {
       errors,
       isSubmitting,
       showSuccess,
+      closeLabel,
       validateField,
       submitForm
     }

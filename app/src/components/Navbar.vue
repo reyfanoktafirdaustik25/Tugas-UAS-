@@ -10,11 +10,13 @@
         <span class="brand-text">Jabodetabek<span class="brand-accent">Nature</span></span>
       </router-link>
 
-      <button class="navbar-toggle" @click="toggleMenu" aria-label="Toggle navigation">
-        <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
-        <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
-        <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
-      </button>
+      <EditableButton :modelValue="'Menu'" :buttonClass="'navbar-toggle'" @click="toggleMenu" :editable="false" aria-label="Toggle navigation">
+        <template #icon>
+          <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
+          <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
+          <span class="toggle-bar" :class="{ 'open': isMenuOpen }"></span>
+        </template>
+      </EditableButton>
 
       <ul class="navbar-menu" :class="{ 'active': isMenuOpen }">
         <li v-for="item in menuItems" :key="item.path" class="navbar-item">
@@ -33,8 +35,11 @@
 </template>
 
 <script>
+import EditableButton from './EditableButton.vue'
+
 export default {
   name: 'Navbar',
+  components: { EditableButton },
   data() {
     return {
       isScrolled: false,

@@ -29,15 +29,15 @@
             />
           </div>
           <div class="filter-categories">
-            <button 
-              v-for="cat in categories" 
+            <EditableButton
+              v-for="(cat, i) in categories"
               :key="cat"
-              class="filter-btn"
-              :class="{ active: selectedCategory === cat }"
-              @click="selectedCategory = cat"
-            >
-              {{ cat }}
-            </button>
+              :modelValue="catLabels[i]"
+              :buttonClass="['filter-btn', { active: selectedCategory === cat }]"
+              @update:modelValue="val => catLabels[i] = val"
+              @click="() => selectedCategory = cat"
+              :editable="true"
+            />
           </div>
         </div>
       </div>
@@ -179,6 +179,7 @@
 
 <script>
 import { computed, ref } from 'vue'
+import EditableButton from '../components/EditableButton.vue'
 import kebunRayaImg from '../assets/images/kebun-raya-bogor.jpg'
 import curugCilemberImg from '../assets/images/curug-cilember.jpg'
 import pulauMacanImg from '../assets/images/pulau-macan.jpg'
@@ -188,11 +189,13 @@ import mangroveImg from '../assets/images/mangrove.jpg'
 
 export default {
   name: 'Explore',
+  components: { EditableButton },
   setup() {
     const searchQuery = ref('')
     const selectedCategory = ref('Semua')
     
     const categories = ['Semua', 'Taman Botani', 'Air Terjun', 'Pulau', 'Hutan', 'Safari', 'Pantai', 'Gunung']
+    const catLabels = ref([...categories])
     
     const destinations = [
       {
@@ -346,6 +349,7 @@ export default {
       searchQuery,
       selectedCategory,
       categories,
+      catLabels,
       filteredDestinations
     }
   }

@@ -17,15 +17,15 @@
     <section class="gallery-section section-padding">
       <div class="container">
         <div class="gallery-filter">
-          <button 
-            v-for="filter in filters" 
+          <EditableButton
+            v-for="(filter, i) in filters"
             :key="filter"
-            class="filter-btn"
-            :class="{ active: activeFilter === filter }"
-            @click="activeFilter = filter"
-          >
-            {{ filter }}
-          </button>
+            :modelValue="filterLabels[i]"
+            :buttonClass="['filter-btn', { active: activeFilter === filter }]"
+            @update:modelValue="val => filterLabels[i] = val"
+            @click="() => activeFilter = filter"
+            :editable="true"
+          />
         </div>
 
         <transition-group 
@@ -47,13 +47,14 @@
                   <span class="gallery-category">{{ photo.category }}</span>
                   <h4>{{ photo.title }}</h4>
                   <p>{{ photo.location }}</p>
-                  <button class="gallery-view-btn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                      <circle cx="12" cy="12" r="3"/>
-                    </svg>
-                    Lihat Foto
-                  </button>
+                  <EditableButton class="gallery-view-btn" :modelValue="'Lihat Foto'" :buttonClass="'gallery-view-btn'" @click="() => openLightbox(photo)">
+                    <template #icon>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                      </svg>
+                    </template>
+                  </EditableButton>
                 </div>
               </div>
             </div>
@@ -63,24 +64,30 @@
     </section>
 
     <!-- Lightbox -->
-    <transition name="fade">
+      <transition name="fade">
       <div v-if="lightboxOpen" class="lightbox" @click.self="closeLightbox">
-        <button class="lightbox-close" @click="closeLightbox">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-        <button class="lightbox-nav prev" @click="prevPhoto" v-if="filteredPhotos.length > 1">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <button class="lightbox-nav next" @click="nextPhoto" v-if="filteredPhotos.length > 1">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
+        <EditableButton :modelValue="'Close'" :buttonClass="'lightbox-close'" @click="closeLightbox" :editable="false">
+          <template #icon>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </template>
+        </EditableButton>
+        <EditableButton v-if="filteredPhotos.length > 1" :modelValue="'Prev'" :buttonClass="'lightbox-nav prev'" @click="prevPhoto" :editable="false">
+          <template #icon>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </template>
+        </EditableButton>
+        <EditableButton v-if="filteredPhotos.length > 1" :modelValue="'Next'" :buttonClass="'lightbox-nav next'" @click="nextPhoto" :editable="false">
+          <template #icon>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </template>
+        </EditableButton>
         
         <div class="lightbox-content">
           <img :src="currentPhoto.src" :alt="currentPhoto.title" />
@@ -97,6 +104,7 @@
 
 <script>
 import { ref, computed } from 'vue'
+import EditableButton from '../components/EditableButton.vue'
 import kebunRayaImg from '../assets/images/kebun-raya-bogor.jpg'
 import curugCilemberImg from '../assets/images/curug-cilember.jpg'
 import pulauMacanImg from '../assets/images/pulau-macan.jpg'
@@ -110,12 +118,14 @@ import jakartaImg from '../assets/images/jakarta-skyline.jpg'
 
 export default {
   name: 'Gallery',
+  components: { EditableButton },
   setup() {
     const activeFilter = ref('Semua')
     const lightboxOpen = ref(false)
     const currentPhotoIndex = ref(0)
     
     const filters = ['Semua', 'Taman', 'Air Terjun', 'Pulau', 'Hutan', 'Gunung', 'Pantai']
+    const filterLabels = ref([...filters])
     
     const photos = [
       {
@@ -249,6 +259,7 @@ export default {
     return {
       activeFilter,
       filters,
+      filterLabels,
       filteredPhotos,
       lightboxOpen,
       currentPhoto,
